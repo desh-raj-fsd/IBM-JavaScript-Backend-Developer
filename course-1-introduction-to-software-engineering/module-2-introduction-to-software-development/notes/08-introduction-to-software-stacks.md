@@ -84,7 +84,7 @@ flowchart TD
 > **Lecture says:** there is no formal definition of a stack, and you use only the layers you need.
 > **Industry today:** the "stack" is decided by an **architecture decision**, not by a brand name. Cloud teams also treat **infrastructure and delivery tools** as part of the stack.
 
-- **Write the choice as an ADR (Architecture Decision Record)** with the reasons, the alternatives and an exit plan (LumenVenture [Design rule 5](../../../SDLC/02-Design/Design.md#64-rules)).
+- **Write the choice as an ADR (Architecture Decision Record)** with the reasons, the alternatives and an exit plan (LumenVenture [Design rule 5](https://github.com/Unumcor-Technologies/SDLC/blob/main/02-Design/Design.md#64-rules)).
 - **Modern stacks usually add:** containers (Docker), a CI/CD (Continuous Integration and Continuous Delivery) pipeline, a managed database or cloud service, monitoring (logs, metrics, traces) and security tooling. This is why "technology stack" is often the more honest word.
 - **How to choose** (not in the lecture):
 

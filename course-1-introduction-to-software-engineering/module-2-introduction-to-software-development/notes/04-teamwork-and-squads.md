@@ -173,7 +173,7 @@ flowchart TD
 > **Industry today:** the kick-off agrees **goals, roles, working agreement and first steps**. In Agile teams, **people are not handed tasks by a manager**. The team **plans its own work** and members **pick** work from the backlog.
 
 - The **Scrum Guide** says a Scrum Team is **self-managing**: it **internally decides who does what, when, and how**.
-- In the LumenVenture guide: the Product Owner decides **what** is built and in which order; the Tech Lead and Developers decide **how**; the Delivery Lead (Scrum Master) **does not assign tasks** ([README §3.3](../../../SDLC/README.md#33-role-rules)).
+- In the LumenVenture guide: the Product Owner decides **what** is built and in which order; the Tech Lead and Developers decide **how**; the Delivery Lead (Scrum Master) **does not assign tasks** ([README §3.3](https://github.com/Unumcor-Technologies/SDLC/blob/main/README.md#33-role-rules)).
 - A good **kick-off checklist**: shared goal and success measures; who is who (roles and backups); how we work (working agreement, tools, meeting times); stakeholders and how we keep them informed; first sprint plan; risks.
 - **Why it matters:** people who choose their work feel ownership. Assigned work can lead to "not my idea" and to hidden problems.
 
@@ -195,7 +195,7 @@ flowchart TD
 
 - **Rules that work:**
   - **Nobody approves their own change.** A teammate reviews every PR (GitHub also blocks self-approval).
-  - **Review soon.** LumenVenture default: start within **one working day** ([Development rule 9](../../../SDLC/03-Development/Development.md#64-rules)).
+  - **Review soon.** LumenVenture default: start within **one working day** ([Development rule 9](https://github.com/Unumcor-Technologies/SDLC/blob/main/03-Development/Development.md#64-rules)).
   - **Small PRs** are reviewed faster and better.
   - **CODEOWNERS:** a file that lists the people or teams responsible for parts of the code. GitHub requests their review automatically on non-draft PRs. With branch protection "Require review from Code Owners", a change to those files needs an approval from an owner.
   - **Let tools do the style checks** (formatters, linters, tests in CI (Continuous Integration)) so people review design, logic and security.
@@ -222,7 +222,7 @@ flowchart TD
 > **Industry today:** the **Sprint Retrospective happens at the end of every Sprint** (the Scrum Guide says it concludes the Sprint) so the team improves **now**, not only on the *next* project. A review at the **end of a project** is still useful as an extra.
 
 - **Purpose (Scrum Guide):** to **plan ways to increase quality and effectiveness**.
-- **Good retrospective:** safe space; look at facts (data, cycle time, incidents); pick **one to three improvements** with an **owner** and a date; **check them in the next retrospective**. LumenVenture rule: every retrospective has at least one improvement action ([README §6.6](../../../SDLC/README.md#66-working-rhythm-rules)).
+- **Good retrospective:** safe space; look at facts (data, cycle time, incidents); pick **one to three improvements** with an **owner** and a date; **check them in the next retrospective**. LumenVenture rule: every retrospective has at least one improvement action ([README §6.6](https://github.com/Unumcor-Technologies/SDLC/blob/main/README.md#66-working-rhythm-rules)).
 - **Anti-pattern:** "Retrospectives that change nothing" (the same problems every sprint).
 - **After incidents:** a **blameless postmortem** works like a retrospective for one event.
 
@@ -300,7 +300,7 @@ flowchart TD
 | **Communication overload** | Too many meetings and channels | Working agreement, async-first, fewer meetings |
 | **Too many people** | More people means more connections to manage | Small teams (see 3.5.2); Brooks's law: adding people to a late project can make it later (from *The Mythical Man-Month*, 1975) |
 
-- **Conway's law:** the way your teams talk to each other will show up in your software. "Organizations which design systems … are constrained to produce designs which are copies of the communication structures of these organizations" (Melvin Conway, 1968). So team design is also **architecture design**: teams that own clear parts produce clear modules. Related: **Team Topologies** names four team types (stream-aligned, enabling, complicated-subsystem, platform); see the LumenVenture [README §3.2](../../../SDLC/README.md#32-optional-and-shared-roles).
+- **Conway's law:** the way your teams talk to each other will show up in your software. "Organizations which design systems … are constrained to produce designs which are copies of the communication structures of these organizations" (Melvin Conway, 1968). So team design is also **architecture design**: teams that own clear parts produce clear modules. Related: **Team Topologies** names four team types (stream-aligned, enabling, complicated-subsystem, platform); see the LumenVenture [README §3.2](https://github.com/Unumcor-Technologies/SDLC/blob/main/README.md#32-optional-and-shared-roles).
 
 #### 3.4.3 Not in the lecture — industry practice: knowledge sharing and the bus factor
 
@@ -379,7 +379,7 @@ flowchart TD
 - **Good for:** sharing knowledge, onboarding new members, catching errors early, spreading code ownership, and tricky problems.
 - **Less useful for:** very routine tasks, or large unknowns where a **spike** (a short research task) is better. Pairing all day is tiring; the article suggests at most about **six hours** a day with breaks.
 - **Mob programming** (also called ensemble programming): the whole team works on one task at one computer. It is useful for hard problems and for teaching.
-- LumenVenture rule: pair or mob programming is **optional** for complex or risky work and for onboarding ([Development rule 11](../../../SDLC/03-Development/Development.md#64-rules)).
+- LumenVenture rule: pair or mob programming is **optional** for complex or risky work and for onboarding ([Development rule 11](https://github.com/Unumcor-Technologies/SDLC/blob/main/03-Development/Development.md#64-rules)).
 
 ---
 

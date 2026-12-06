@@ -80,7 +80,7 @@ flowchart TD
 
 **What happens:**
 
-1. **Gap analysis** — every practice in the note is searched for in `SDLC/`; Claude shows a short summary of what is new, what must be corrected, and what already exists.
+1. **Gap analysis** — every practice in the note is searched for in the SDLC guide (its own repo, cloned as `../SDLC`); Claude shows a short summary of what is new, what must be corrected, and what already exists.
 2. **Correction sweep** — anything the note corrected is fixed in the SDLC guide first.
 3. **Implementation, file by file** — explanations, **LumenVenture Standard** rules (must / should / may), gate items, **SVG diagrams**, Mermaid flows and **templates or filled examples**; each file is checked twice.
 4. **Internet verification, twice** — Claude checks every time-sensitive fact online; then a second helper agent re-checks the riskiest facts independently.
@@ -101,7 +101,7 @@ Standards, laws and tools change. Run this every few months, or when you hear th
 /repo-audit sdlc            # only the SDLC guide
 /repo-audit notes           # only the course notes
 /repo-audit guides          # only the top-level *-Laws-*.md and 6-Phases guides
-/repo-audit SDLC/04-Testing/Testing.md   # one file
+/repo-audit ../SDLC/04-Testing/Testing.md   # one file
 ```
 
 **What happens:**
@@ -123,7 +123,7 @@ From the repo root:
 
 ```bash
 python .claude/skills/new-lecture/scripts/audit.py                 # whole repo
-python .claude/skills/new-lecture/scripts/audit.py SDLC            # one folder
+python .claude/skills/new-lecture/scripts/audit.py ../SDLC         # the SDLC guide repo
 python .claude/skills/new-lecture/scripts/audit.py <note.md> --leak "ensure error-free"   # find a corrected phrase outside quiz lines
 ```
 

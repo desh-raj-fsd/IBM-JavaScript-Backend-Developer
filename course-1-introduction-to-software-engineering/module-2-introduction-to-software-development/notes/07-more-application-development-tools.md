@@ -73,7 +73,7 @@ flowchart TD
 - **What a good pipeline does (general practice):** install from the lockfile, lint, type check, unit tests, build **once**, scan dependencies and secrets, publish the artifact, deploy to staging, run smoke tests, then release.
 - **Fast feedback:** keep the main build fast (general practice: minutes, not hours), fix a broken build immediately, and never merge with a red build.
 - **Build once, promote the same artifact** through staging to production. Do not rebuild for production.
-- **Measure:** DORA (DevOps Research and Assessment) metrics (five metrics: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate; see the SDLC (Software Development Life Cycle) guide, README §10). The LumenVenture rules are in [Deployment](../../../SDLC/05-Deployment/Deployment.md).
+- **Measure:** DORA (DevOps Research and Assessment) metrics (five metrics: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate; see the SDLC (Software Development Life Cycle) guide, README §10). The LumenVenture rules are in [Deployment](https://github.com/Unumcor-Technologies/SDLC/blob/main/05-Deployment/Deployment.md).
 
 ---
 
@@ -145,7 +145,7 @@ flowchart TD
 > **Industry today:** the same idea, with **versioning rules, integrity hashes and signed or traceable builds**. For cloud services the **container image** is the usual deployable unit.
 
 - **npm package example:** a `.tgz` archive made by `npm pack`, described by `package.json` (name, version, dependencies, `main`, `files`). Real output is in section 5.1: only the files you list in `files` are included, so `.env` is **not** shipped.
-- **Semantic Versioning (SemVer):** `MAJOR.MINOR.PATCH` tells users if an update may break their code (see [Development §4.2](../../../SDLC/03-Development/Development.md#42-commits-and-versioning)).
+- **Semantic Versioning (SemVer):** `MAJOR.MINOR.PATCH` tells users if an update may break their code (see [Development §4.2](https://github.com/Unumcor-Technologies/SDLC/blob/main/03-Development/Development.md#42-commits-and-versioning)).
 - **Never put secrets in a package.** Check what is inside with `npm pack --dry-run` before you publish.
 - **Container images** package the app **and** its runtime (for example Node.js and system libraries) for Docker or Kubernetes. Many cloud teams deploy images, not language packages, and keep images in a **registry**.
 
@@ -211,7 +211,7 @@ sequenceDiagram
 - **Verify the source:** use the official registry or a **private registry or proxy**, check package names (typosquatting), prefer packages with **provenance** and active maintainers.
 - **Scan and update on purpose:** run `npm audit` or a scanner in CI, use Dependabot or Renovate for updates, and review new dependencies.
 - **Keep an SBOM (Software Bill of Materials)** for releases (a list of everything inside).
-- The LumenVenture rules are in [Development §4.8](../../../SDLC/03-Development/Development.md#48-dependencies-and-supply-chain-security); see also [note 06](06-application-development-tools.md).
+- The LumenVenture rules are in [Development §4.8](https://github.com/Unumcor-Technologies/SDLC/blob/main/03-Development/Development.md#48-dependencies-and-supply-chain-security); see also [note 06](06-application-development-tools.md).
 
 ---
 

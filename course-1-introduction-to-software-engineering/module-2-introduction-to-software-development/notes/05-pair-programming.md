@@ -210,7 +210,7 @@ flowchart TD
 ### 3.5 Not in the Lecture — Industry Practice: AI Assistants and Pairing
 
 - **AI coding assistants** can feel like a pair partner (they suggest code and explain it). They are **a tool, not a teammate**: they do not know your real context, can be wrong with confidence, and cannot share responsibility.
-- **You stay responsible.** Read, understand, test and review every AI suggestion like code from any other person. The LumenVenture guide says this in [Development rule 6](../../../SDLC/03-Development/Development.md#64-rules).
+- **You stay responsible.** Read, understand, test and review every AI suggestion like code from any other person. The LumenVenture guide says this in [Development rule 6](https://github.com/Unumcor-Technologies/SDLC/blob/main/03-Development/Development.md#64-rules).
 - **Do not replace human pairing for learning.** A junior who only accepts AI output does not learn the thought process that strong-style pairing teaches. Use AI **inside** a human pair: the driver asks the AI, the navigator checks the answer.
 - **Never paste secrets or confidential data** into unapproved tools.
 
