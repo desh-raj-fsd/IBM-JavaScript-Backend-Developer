@@ -530,17 +530,48 @@ on:
 
 ### 6.1 Owners
 
-**Who does what in this phase (RACI).** This is the same table as [README §3.1.4](../README.md#314-phase-4-testing); change both in the same pull request (`tools/check.py` fails when they differ). **R** = Responsible (does the work) · **A** = Accountable (owns the result; exactly one) · **C** = Consulted (asked before deciding) · **I** = Informed (told after) · **—** = not involved
+**Who does what in this phase (RACI).** These are the same tables as [README §3.1.4](../README.md#314-phase-4-testing); change both in the same pull request (`tools/check.py` fails when they differ). A **common table** covers every service; each **service table** lists only the activities that service adds ([README §4.1](../README.md#41-delivery-tracks-by-service)). **R** = Responsible (does the work) · **A** = Accountable (owns the result; exactly one) · **C** = Consulted (asked before deciding) · **I** = Informed (told after) · **—** = not involved
+
+**Common (all services)**
 
 | Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
 |----------|----|----|----|----|-----|----|-----|----|
 | Test strategy and automation | — | C (Consulted) | I (Informed) | C (Consulted) | R (Responsible) | **A/R (Accountable + Responsible)** | C (Consulted) | I (Informed) |
 | System tests (end-to-end and non-functional) | — | I (Informed) | I (Informed) | C (Consulted) | R (Responsible) | **A/R (Accountable + Responsible)** | C (Consulted) | — |
 | Security testing: CI scans, DAST / penetration test | I (Informed) | I (Informed) | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | R (Responsible) | I (Informed) |
-| Accessibility and UI check against the approved design | — | C (Consulted) | — | C (Consulted) | R (Responsible) | **A/R (Accountable + Responsible)** | — | — |
-| Device testing: simulator, HIL (hardware-in-the-loop) rig, installation and bad-condition tests (track B) | — | C (Consulted) | I (Informed) | R (Responsible) | R (Responsible) | **A/R (Accountable + Responsible)** | C (Consulted) | — |
+| Accessibility and UI check against the approved design (services with screens) | — | C (Consulted) | — | C (Consulted) | R (Responsible) | **A/R (Accountable + Responsible)** | — | — |
 | Bug triage: severity and priority | — | **A (Accountable)** | I (Informed) | C (Consulted) | C (Consulted) | R (Responsible) | — | C (Consulted) |
 | UAT (User Acceptance Testing) / acceptance | I (Informed) | **A (Accountable)** | C (Consulted) | C (Consulted) | C (Consulted) | R (Responsible) | — | R (Responsible) |
+
+**A. Apps, SaaS and custom software** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Mobile testing on real phones and OS versions in the support policy | — | I (Informed) | I (Informed) | C (Consulted) | R (Responsible) | **A/R (Accountable + Responsible)** | — | — |
+
+**B. Connected products (IoT) and firmware** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Device testing: simulator, HIL (hardware-in-the-loop) rig, installation and bad-condition tests (track B) | — | C (Consulted) | I (Informed) | R (Responsible) | R (Responsible) | **A/R (Accountable + Responsible)** | C (Consulted) | — |
+
+**C. AI agents and automation** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| AI eval runs in CI and before every model upgrade | — | C (Consulted) | I (Informed) | C (Consulted) | R (Responsible) | **A/R (Accountable + Responsible)** | C (Consulted) | — |
+
+**D. Launch and brand** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Website checks before launch: links, forms, mobile, speed, SEO basics, accessibility | — | C (Consulted) | I (Informed) | C (Consulted) | R (Responsible) | **A/R (Accountable + Responsible)** | — | C (Consulted) |
+
+**E. Support, takeover and small jobs** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Before/after evidence for each small fixed-price job | — | I (Informed) | I (Informed) | **A (Accountable)** | R (Responsible) | R (Responsible) | — | I (Informed) |
 
 ⁴ **SEC** = the Security Champion, a developer with an extra hat ([§3](../README.md#3-roles-default-for-a-48-person-team)); on small teams the Tech Lead may hold it.
 
@@ -596,6 +627,8 @@ The release goes to [G4 in Deployment](../05-Deployment/Deployment.md#6-lumenven
 21. **must** on track B — Firmware is tested in layers (§4.17): host unit tests on every PR, a shared **device simulator** for cloud and app work, a **hardware-in-the-loop rig** for every release candidate, and a story is done only after it runs on the **target hardware**. Owner: QA Engineer, with the Tech Lead for the rig.
 22. **must** on track B — Before each firmware release and each hardware milestone, the **installation path** and **bad conditions** (no network, power cut during an update, weak Bluetooth) are tested and recorded with the [test-case template](templates/test-case.md). Owner: QA Engineer.
 23. **must** on track C and for any AI feature — The **eval set** runs in CI on every change to prompts, tools, models or data sources, and before any model upgrade; it includes prompt-injection and data-leak cases; a release needs the agreed **pass threshold**. Owner: QA Engineer, with the Tech Lead.
+24. **should** for mobile apps (track A) — The test strategy lists the **real phones and OS versions** we test on, matching the support policy (at least the oldest and newest supported version per platform); release candidates are tested on them, not only on simulators. Owner: QA Engineer.
+25. **must** on track D — Before a website launches: no broken links, every form tested end to end, works on a phone and desktop, Core Web Vitals and accessibility (WCAG 2.2 AA) checked, page titles and descriptions set, and analytics only after consent where the law needs it. Results are recorded with the [test-case template](templates/test-case.md). Owner: QA Engineer.
 
 ### 6.5 Templates
 

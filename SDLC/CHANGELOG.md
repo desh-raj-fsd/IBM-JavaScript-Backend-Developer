@@ -3,6 +3,26 @@
 > One entry per review or significant change, **newest first**. Rules: [README §9.1 Review schedule](README.md#91-review-schedule).
 > Each entry lists the date, the files, the reviewers, what changed (or "no changes needed") and the sources checked.
 
+## 2026-11-28 — RACI by service, and rules for launch, AI and support work
+
+- **Files:** `README.md` (§3.1 intro and all six phase blocks, §4.1 "Main rules" column), all six phase files (Owners section and new rules), `tools/check.py`
+- **Scope:** **structural change plus 12 new rules** (10 **must**, 2 **should**), asked for in the README review. New **must** rules need both guide owners.
+- **Reviewers:** <Tech Lead>, <Delivery Lead> — *to be filled in when the pull request is approved*
+- **What changed:** each phase now has a **common RACI table** (every service) and a short table per **service** (A apps, SaaS and custom software; B connected products and firmware; C AI agents; D launch and brand; E support, takeover and small jobs) with only the activities that service adds. Existing service-specific rows moved out of the common tables; 21 activities were added (90 rows in total), mainly for D (launch brief, content plan, brand identity and guidelines, website structure and build, website checks, launch day, website care), C (pilot scope, AI design, person-approval and cost alerts, eval runs, AI release, AI monitoring), E (support agreement, tests around taken-over code, before/after evidence, monthly support report), B (SyRS, hardware and test devices, installation) and A (store accounts in the client's name, real-phone testing, yearly OS and store updates). New rules: Planning 30–32, Design 33, Testing 24–25, Deployment 28–29, Maintenance 26–27. The RACI check now compares every table and service label, not only the first table (tested by changing one cell in a service table in a copy).
+- **Sources checked:** none new (WCAG 2.2 AA and Core Web Vitals already in §10).
+- **Not re-checked:** —
+- **Next review due:** unchanged.
+
+## 2026-11-28 — Planning RACI in work order
+
+- **Files:** `README.md` (§3.1.1), `Planning.md` (§8.1)
+- **Scope:** **order only**; no row, owner or rule changed.
+- **Reviewers:** <Product Owner>, <Delivery Lead> — *to be filled in when the pull request is approved*
+- **What changed:** the Planning RACI rows now follow the order the work happens: idea validation (internal) → stakeholders → discovery and PRD → non-functional and compliance needs → SRS (regulated) → estimate → proposal → SOW → project brief → team roles and working agreement → risk register → backlog → refinement and Definition of Ready → Gate G1 → sprint capacity (each sprint) → change requests (during the build). This follows the usual agency sequence: identify stakeholders, gather requirements, estimate, propose, contract, then kick off and plan the work.
+- **Sources checked:** none needed (order taken from the guide's own discovery steps §8.6.2 and kickoff §2).
+- **Not re-checked:** —
+- **Next review due:** unchanged.
+
 ## 2026-11-28 — Estimate and proposal before the SOW
 
 - **Files:** new `01-Planning/templates/estimate-and-proposal.md`; `Planning.md` (§8.2 row, §8.4 rule 29, §8.5, §8.6.2 step 5a and diagram, §8.1 RACI row), `README.md` (§3.1.1 RACI row, §7 tree, §8), `templates/sow.md` (intro)

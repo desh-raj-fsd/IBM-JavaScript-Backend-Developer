@@ -555,7 +555,9 @@ flowchart TD
 
 ### 6.1 Owners
 
-**Who does what in this phase (RACI).** This is the same table as [README §3.1.2](../README.md#312-phase-2-design); change both in the same pull request (`tools/check.py` fails when they differ). **R** = Responsible (does the work) · **A** = Accountable (owns the result; exactly one) · **C** = Consulted (asked before deciding) · **I** = Informed (told after) · **—** = not involved
+**Who does what in this phase (RACI).** These are the same tables as [README §3.1.2](../README.md#312-phase-2-design); change both in the same pull request (`tools/check.py` fails when they differ). A **common table** covers every service; each **service table** lists only the activities that service adds ([README §4.1](../README.md#41-delivery-tracks-by-service)). **R** = Responsible (does the work) · **A** = Accountable (owns the result; exactly one) · **C** = Consulted (asked before deciding) · **I** = Informed (told after) · **—** = not involved
+
+**Common (all services)**
 
 | Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
 |----------|----|----|----|----|-----|----|-----|----|
@@ -564,12 +566,35 @@ flowchart TD
 | API contract (OpenAPI / AsyncAPI) | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | C (Consulted) | C (Consulted) |
 | Data design (schema, migrations, personal-data map) | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | C (Consulted) | — |
 | Threat model | I (Informed) | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | R (Responsible) | I (Informed) |
-| UX (User Experience) design and usability tests ¹ | — | **A (Accountable)** | I (Informed) | C (Consulted) | R (Responsible) | C (Consulted) | — | C (Consulted) |
-| Design brief and design approval ¹ | — | **A (Accountable)** | I (Informed) | C (Consulted) | R (Responsible) | C (Consulted) | — | C (Consulted) |
-| Design system and component library choice ¹ | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | — | — |
-| Connected product: device-to-cloud-to-app design (track B) | I (Informed) | C (Consulted) | I (Informed) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | R (Responsible) | C (Consulted) |
-| Hardware milestones and cloud cost per device (track B) | C (Consulted) | C (Consulted) | C (Consulted) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | — | C (Consulted) |
+| UX (User Experience) design and usability tests (services with screens) ¹ | — | **A (Accountable)** | I (Informed) | C (Consulted) | R (Responsible) | C (Consulted) | — | C (Consulted) |
+| Design brief and design approval (services with screens) ¹ | — | **A (Accountable)** | I (Informed) | C (Consulted) | R (Responsible) | C (Consulted) | — | C (Consulted) |
 | **Gate G2 — Architecture approved** (design review) | C (Consulted) | C (Consulted) | I (Informed) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | C (Consulted) | C (Consulted) |
+
+**A. Apps, SaaS and custom software** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Design system and component library choice ¹ | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | — | — |
+
+**B. Connected products (IoT) and firmware** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Device-to-cloud-to-app design: data contract, device states, provisioning, OTA path, ETSI EN 303 645 | I (Informed) | C (Consulted) | I (Informed) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | R (Responsible) | C (Consulted) |
+| Hardware milestones, hardware review and cloud cost per device | C (Consulted) | C (Consulted) | C (Consulted) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | — | C (Consulted) |
+
+**C. AI agents and automation** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| AI design: model and provider, data sources, actions that need a person's approval, cost budget | C (Consulted) | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | R (Responsible) | C (Consulted) |
+
+**D. Launch and brand** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Brand identity: logo, colors, fonts, brand guidelines ¹ | — | **A (Accountable)** | I (Informed) | — | R (Responsible) | — | — | C (Consulted) |
+| Website structure, CMS (content management system) content model and SEO (search engine optimization) basics ¹ | — | **A (Accountable)** | I (Informed) | C (Consulted) | R (Responsible) | C (Consulted) | — | C (Consulted) |
 
 ¹ **R** = the UX / product designer when the project has one ([§3.2](../README.md#32-optional-and-shared-roles)), otherwise developers. ⁴ **SEC** = the Security Champion, a developer with an extra hat ([§3](../README.md#3-roles-default-for-a-48-person-team)); on small teams the Tech Lead may hold it.
 
@@ -639,6 +664,7 @@ flowchart TD
 30. **must** — Each design has a status on the board: **Draft → In review → Approved → Ready for dev**. Development of a screen starts only at **Ready for dev**; a change to an approved design goes through the PO. Owner: Product Owner; the designer keeps the status current.
 31. **must** on track B — A connected product has one **device-to-cloud-to-app design** (§4.15): C4 containers for all three parts, a **versioned** device data contract, device states and recovery, provisioning and per-device identity, the OTA update and fallback path, and the **ETSI EN 303 645** checklist result. Owner: Tech Lead.
 32. **should** on track B — The plan shows the **hardware milestones** and the sprints inside each; a hardware review (parts, power, enclosure, cost per unit) and the **cloud cost per device** estimate are done before each milestone. Owner: Tech Lead, with the Sponsor for cost.
+33. **must** on track D — Brand work ends with **brand guidelines** delivered to the client as files: logo in all needed formats, colors (with text contrast that meets WCAG 2.2 AA), fonts **with their licenses checked for web and app use**, and short usage rules. The website and social media use only these. Owner: Product Owner, with the designer.
 
 ### 6.5 Templates
 

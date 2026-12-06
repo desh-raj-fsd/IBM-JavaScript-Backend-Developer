@@ -562,26 +562,60 @@ flowchart TD
 
 ### 8.1 Owners
 
-**Who does what in this phase (RACI).** This is the same table as [README §3.1.1](../README.md#311-phase-1-planning); change both in the same pull request (`tools/check.py` fails when they differ). **R** = Responsible (does the work) · **A** = Accountable (owns the result; exactly one) · **C** = Consulted (asked before deciding) · **I** = Informed (told after) · **—** = not involved
+**Who does what in this phase (RACI).** These are the same tables as [README §3.1.1](../README.md#311-phase-1-planning); change both in the same pull request (`tools/check.py` fails when they differ). A **common table** covers every service; each **service table** lists only the activities that service adds ([README §4.1](../README.md#41-delivery-tracks-by-service)). **R** = Responsible (does the work) · **A** = Accountable (owns the result; exactly one) · **C** = Consulted (asked before deciding) · **I** = Informed (told after) · **—** = not involved
+
+**Common (all services)**
 
 | Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
 |----------|----|----|----|----|-----|----|-----|----|
-| Project brief and scope | C (Consulted) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | I (Informed) | I (Informed) | I (Informed) | C (Consulted) |
-| Stakeholder register | I (Informed) | **A/R (Accountable + Responsible)** | C (Consulted) | C (Consulted) | I (Informed) | I (Informed) | — | C (Consulted) |
 | Idea validation for internal products ³ | **A (Accountable)** | R (Responsible) | C (Consulted) | C (Consulted) | C (Consulted) | I (Informed) | I (Informed) | — |
+| Stakeholder register | I (Informed) | **A/R (Accountable + Responsible)** | C (Consulted) | C (Consulted) | I (Informed) | I (Informed) | — | C (Consulted) |
 | Client discovery and client PRD approval (client projects) | I (Informed) | **A/R (Accountable + Responsible)** | R (Responsible) | R (Responsible) | I (Informed) | C (Consulted) | I (Informed) | C (Consulted) |
-| Proposal to the client (client projects) | **A (Accountable)** | R (Responsible) | R (Responsible) | C (Consulted) | — | — | — | C (Consulted) |
-| Signed scope / SOW (Statement of Work) (client projects) | **A (Accountable)** | R (Responsible) | C (Consulted) | C (Consulted) | — | — | — | R (Responsible) |
-| Backlog and priorities | I (Informed) | **A/R (Accountable + Responsible)** | C (Consulted) | C (Consulted) | C (Consulted) | C (Consulted) | C (Consulted) | C (Consulted) |
-| Backlog refinement: title, description, acceptance criteria and Definition of Ready (per story) | — | **A (Accountable)** | C (Consulted) | C (Consulted) | R (Responsible) | R (Responsible) | C (Consulted) | C (Consulted) |
 | Non-functional requirements and compliance check (privacy, accessibility, licenses, AI rules) | I (Informed) | **A (Accountable)** | C (Consulted) | R (Responsible) | C (Consulted) | C (Consulted) | R (Responsible) | C (Consulted) |
 | Full SRS (Software Requirements Specification) and traceability matrix (regulated projects) | I (Informed) | **A (Accountable)** | C (Consulted) | R (Responsible) | C (Consulted) | R (Responsible) | C (Consulted) | C (Consulted) |
 | Estimates and forecasts | I (Informed) | C (Consulted) | **A/R (Accountable + Responsible)** | C (Consulted) | R (Responsible) | R (Responsible) | C (Consulted) | I (Informed) |
-| Risk register | I (Informed) | C (Consulted) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | C (Consulted) | C (Consulted) | I (Informed) |
+| Proposal to the client (client projects) | **A (Accountable)** | R (Responsible) | R (Responsible) | C (Consulted) | — | — | — | C (Consulted) |
+| Signed scope / SOW (Statement of Work) (client projects) | **A (Accountable)** | R (Responsible) | C (Consulted) | C (Consulted) | — | — | — | R (Responsible) |
+| Project brief and scope | C (Consulted) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | I (Informed) | I (Informed) | I (Informed) | C (Consulted) |
 | Team roles and working agreement | I (Informed) | C (Consulted) | **A/R (Accountable + Responsible)** | R (Responsible) | R (Responsible) | R (Responsible) | R (Responsible) | — |
-| Change requests (client projects) | C (Consulted) | **A (Accountable)** | R (Responsible) | C (Consulted) | C (Consulted) | C (Consulted) | — | C (Consulted) |
-| Sprint capacity split across projects | C (Consulted) | C (Consulted) | **A/R (Accountable + Responsible)** | C (Consulted) | C (Consulted) | C (Consulted) | — | — |
+| Risk register | I (Informed) | C (Consulted) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | C (Consulted) | C (Consulted) | I (Informed) |
+| Backlog and priorities | I (Informed) | **A/R (Accountable + Responsible)** | C (Consulted) | C (Consulted) | C (Consulted) | C (Consulted) | C (Consulted) | C (Consulted) |
+| Backlog refinement: title, description, acceptance criteria and Definition of Ready (per story) | — | **A (Accountable)** | C (Consulted) | C (Consulted) | R (Responsible) | R (Responsible) | C (Consulted) | C (Consulted) |
 | **Gate G1 — Plan approved** | **A (Accountable)** | R (Responsible) | R (Responsible) | C (Consulted) | I (Informed) | I (Informed) | I (Informed) | C (Consulted) |
+| Sprint capacity split across projects | C (Consulted) | C (Consulted) | **A/R (Accountable + Responsible)** | C (Consulted) | C (Consulted) | C (Consulted) | — | — |
+| Change requests (client projects) | C (Consulted) | **A (Accountable)** | R (Responsible) | C (Consulted) | C (Consulted) | C (Consulted) | — | C (Consulted) |
+
+**A. Apps, SaaS and custom software** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Developer and app store accounts (Apple, Google) in the client's name | — | **A (Accountable)** | R (Responsible) | C (Consulted) | C (Consulted) | — | C (Consulted) | R (Responsible) |
+
+**B. Connected products (IoT) and firmware** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| SyRS (System Requirements Specification): device, cloud, app, installers | I (Informed) | **A (Accountable)** | C (Consulted) | R (Responsible) | C (Consulted) | C (Consulted) | C (Consulted) | C (Consulted) |
+| Hardware and test devices: who supplies them, bench rig parts, budget | C (Consulted) | C (Consulted) | R (Responsible) | **A (Accountable)** | R (Responsible) | C (Consulted) | — | C (Consulted) |
+
+**C. AI agents and automation** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| AI pilot scope: one workflow, baseline measure, data access, pass threshold, time and price | C (Consulted) | **A (Accountable)** | R (Responsible) | R (Responsible) | C (Consulted) | C (Consulted) | C (Consulted) | C (Consulted) |
+
+**D. Launch and brand** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Launch brief: brand goals, audience, launch date, channels | I (Informed) | **A/R (Accountable + Responsible)** | C (Consulted) | — | — | — | — | C (Consulted) |
+| Content plan: texts, photos and social posts, who provides them and by when | — | **A (Accountable)** | R (Responsible) | — | — | — | — | R (Responsible) |
+
+**E. Support, takeover and small jobs** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Support agreement: what is covered, response times, monthly hours | **A (Accountable)** | R (Responsible) | R (Responsible) | C (Consulted) | — | — | — | C (Consulted) |
 
 ³ **R** = the named idea owner (often the PO); the Sponsor decides go / change / stop. ⁴ **SEC** = the Security Champion, a developer with an extra hat ([§3](../README.md#3-roles-default-for-a-48-person-team)); on small teams the Tech Lead may hold it.
 
@@ -659,6 +693,9 @@ flowchart TD
 27. **must** on projects with screens — The project brief records the **visual quality bar** (reference products, brand assets, "showcase" or "working tool" level) and the client confirms it before Gate G1. A basic or unstyled UI is **not** acceptable on client work unless the brief says so. Owner: Product Owner, with the designer.
 28. **must** — An **internal product** gets sprint capacity only after **idea validation** ([template](templates/idea-validation.md), §8.7) is decided "go" by the Sponsor. It has one named owner, planned time, a launch plan and stop criteria, which are checked at every Sprint Review. Owner: the idea owner; decision: Sponsor.
 29. **must** on client projects — **No SOW without an accepted proposal.** After the client PRD is approved, the Delivery Lead builds the estimate with the people who will do the work ([template](templates/estimate-and-proposal.md), Part A: effort per epic as ranges, team size and share of time, cost with contingency and third-party costs); the Tech Lead checks it; the **Sponsor approves the price**; the Product Owner sends the proposal (Part B). The SOW copies the accepted option. Owner: Sponsor (price); Delivery Lead (estimate).
+30. **must** on track D — Before brand design starts, the PO and the client agree a **launch brief** (brand goals, audience, launch date, channels) and a **content plan** (which texts, photos and social posts are needed, who provides each one, and by when). Missing content moves the launch date; it is never invented by the team without the client's approval. Owner: Product Owner.
+31. **must** on track E (support retainers) — Support starts only with a written **support agreement**: what is covered and what is not, response and fix times per severity, monthly hours, how extra hours are approved, and the reporting rhythm. Owner: Sponsor (signs); Delivery Lead (writes it).
+32. **must** on track C — An AI pilot has a written **pilot scope** before it starts: one workflow, how it is measured today (the baseline), the data it may use and where that data goes, the eval pass threshold, the time box and the fixed price, and the go / change / stop decision at the end. Owner: Product Owner; decision: Sponsor with the client.
 
 ### 8.5 Templates
 

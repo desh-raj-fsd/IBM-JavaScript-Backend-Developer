@@ -379,7 +379,9 @@ groups:
 
 ### 6.1 Owners
 
-**Who does what in this phase (RACI).** This is the same table as [README §3.1.6](../README.md#316-phase-6-maintenance); change both in the same pull request (`tools/check.py` fails when they differ). **R** = Responsible (does the work) · **A** = Accountable (owns the result; exactly one) · **C** = Consulted (asked before deciding) · **I** = Informed (told after) · **—** = not involved
+**Who does what in this phase (RACI).** These are the same tables as [README §3.1.6](../README.md#316-phase-6-maintenance); change both in the same pull request (`tools/check.py` fails when they differ). A **common table** covers every service; each **service table** lists only the activities that service adds ([README §4.1](../README.md#41-delivery-tracks-by-service)). **R** = Responsible (does the work) · **A** = Accountable (owns the result; exactly one) · **C** = Consulted (asked before deciding) · **I** = Informed (told after) · **—** = not involved
+
+**Common (all services)**
 
 | Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
 |----------|----|----|----|----|-----|----|-----|----|
@@ -388,15 +390,44 @@ groups:
 | On-call, incidents and postmortems | I (Informed) | I (Informed) | C (Consulted) | **A (Accountable)** | R (Responsible) | C (Consulted) | C (Consulted) | I (Informed) |
 | Client communication during incidents | I (Informed) | C (Consulted) | **A/R (Accountable + Responsible)** | C (Consulted) | C (Consulted) | — | — | I (Informed) |
 | **Gate G5 — Live and healthy** / monthly service review | C (Consulted) | C (Consulted) | R (Responsible) | **A/R (Accountable + Responsible)** | C (Consulted) | C (Consulted) | C (Consulted) | I (Informed) |
-| Device fleet review (track B) | I (Informed) | C (Consulted) | I (Informed) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | C (Consulted) | I (Informed) |
 | Security and platform updates | — | I (Informed) | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | R (Responsible) | — |
 | Backups and restore tests | — | I (Informed) | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | C (Consulted) | — |
 | Audit logs and quarterly access review (regulated projects) | I (Informed) | I (Informed) | I (Informed) | **A (Accountable)** | R (Responsible) | — | R (Responsible) | C (Consulted) |
-| Takeover audit and risk report | I (Informed) | C (Consulted) | I (Informed) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | C (Consulted) | C (Consulted) |
-| Small fixed-price jobs (track E) | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | — | C (Consulted) |
 | Project closure report | C (Consulted) | R (Responsible) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | C (Consulted) | — | C (Consulted) |
 | Knowledge base upkeep | — | R (Responsible) | **A (Accountable)** | R (Responsible) | R (Responsible) | R (Responsible) | R (Responsible) | — |
 | Retrospective actions and changes to this guide | C (Consulted) | C (Consulted) | **A/R (Accountable + Responsible)** | C (Consulted) | C (Consulted) | C (Consulted) | C (Consulted) | — |
+
+**A. Apps, SaaS and custom software** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Yearly mobile OS and app store policy updates | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | R (Responsible) | — | I (Informed) |
+
+**B. Connected products (IoT) and firmware** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Device fleet review | I (Informed) | C (Consulted) | I (Informed) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | C (Consulted) | I (Informed) |
+
+**C. AI agents and automation** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| AI monitoring: answer quality, eval score trend, cost per request | I (Informed) | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | R (Responsible) | C (Consulted) | I (Informed) |
+
+**D. Launch and brand** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Website care: content updates, monitoring plan, yearly review | — | **A (Accountable)** | I (Informed) | C (Consulted) | R (Responsible) | C (Consulted) | — | C (Consulted) |
+
+**E. Support, takeover and small jobs** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Takeover audit and risk report | I (Informed) | C (Consulted) | I (Informed) | **A/R (Accountable + Responsible)** | R (Responsible) | C (Consulted) | C (Consulted) | C (Consulted) |
+| Small fixed-price jobs | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | — | C (Consulted) |
+| Monthly support report: tickets, response times, hours used | I (Informed) | C (Consulted) | **A/R (Accountable + Responsible)** | C (Consulted) | C (Consulted) | — | — | I (Informed) |
 
 ⁴ **SEC** = the Security Champion, a developer with an extra hat ([§3](../README.md#3-roles-default-for-a-48-person-team)); on small teams the Tech Lead may hold it.
 
@@ -461,6 +492,8 @@ groups:
 23. **must** on track E — A **small fixed-price job** has a ticket with acceptance criteria and price, the client's written OK, goes through the normal pipeline, and ends with **before/after evidence** sent to the client (§4.14). Owner: Tech Lead.
 24. **should** — Research, spikes, design explorations and closure lessons are stored in the team's **one knowledge base** with a fixed folder structure and linked from the ticket; the Delivery Lead checks every quarter that it is used and tidy. Owner: Delivery Lead.
 25. **must** on track B — The monthly service review also covers the **device fleet**: devices online, firmware version spread, failed updates, unexpected restarts, and **cloud cost per device** against the design estimate ([Design rule 32](../02-Design/Design.md#64-rules)). Owner: Tech Lead.
+26. **must** on track C and for any AI feature in production — The monthly service review covers **AI monitoring**: answer quality on a sample, the eval score trend, cost per request against the budget, and planned model upgrades (evals run before any upgrade, [Testing rule 23](../04-Testing/Testing.md#64-rules)). Owner: Tech Lead.
+27. **must** on track E — Each support client gets a **monthly support report**: tickets opened and closed, response and fix times against the agreement, hours used against the monthly hours, and recommendations. Owner: Delivery Lead.
 
 ### 6.6 Templates
 

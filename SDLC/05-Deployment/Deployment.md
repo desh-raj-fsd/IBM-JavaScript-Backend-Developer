@@ -393,7 +393,9 @@ A web service can be rolled back in minutes. A device in a field or an app on a 
 
 ### 6.1 Owners
 
-**Who does what in this phase (RACI).** This is the same table as [README §3.1.5](../README.md#315-phase-5-deployment); change both in the same pull request (`tools/check.py` fails when they differ). **R** = Responsible (does the work) · **A** = Accountable (owns the result; exactly one) · **C** = Consulted (asked before deciding) · **I** = Informed (told after) · **—** = not involved
+**Who does what in this phase (RACI).** These are the same tables as [README §3.1.5](../README.md#315-phase-5-deployment); change both in the same pull request (`tools/check.py` fails when they differ). A **common table** covers every service; each **service table** lists only the activities that service adds ([README §4.1](../README.md#41-delivery-tracks-by-service)). **R** = Responsible (does the work) · **A** = Accountable (owns the result; exactly one) · **C** = Consulted (asked before deciding) · **I** = Informed (told after) · **—** = not involved
+
+**Common (all services)**
 
 | Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
 |----------|----|----|----|----|-----|----|-----|----|
@@ -402,11 +404,34 @@ A web service can be rolled back in minutes. A device in a field or an app on a 
 | **Gate G4 — Release go/no-go** | I (Informed) | C (Consulted) | C (Consulted) | **A (Accountable)** | C (Consulted) | R (Responsible) | C (Consulted) | C (Consulted) |
 | Release checklist, rollback plan and release notes | I (Informed) | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | R (Responsible) | C (Consulted) | I (Informed) |
 | Feature flag on/off (release to users) | — | **A (Accountable)** | I (Informed) | C (Consulted) | R (Responsible) | C (Consulted) | — | C (Consulted) |
-| Firmware OTA (over-the-air) rollout | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | R (Responsible) | C (Consulted) | I (Informed) |
-| Mobile app store staged release | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | R (Responsible) | — | I (Informed) |
 | Rollback decision | — | I (Informed) | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | I (Informed) | I (Informed) |
 | User documentation ² | — | **A (Accountable)** | I (Informed) | C (Consulted) | R (Responsible) | C (Consulted) | — | C (Consulted) |
 | Sprint delivery note to the client | I (Informed) | **A/R (Accountable + Responsible)** | C (Consulted) | C (Consulted) | C (Consulted) | C (Consulted) | — | I (Informed) |
+
+**A. Apps, SaaS and custom software** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Mobile app store staged release | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | R (Responsible) | — | I (Informed) |
+
+**B. Connected products (IoT) and firmware** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Firmware OTA (over-the-air) rollout | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | R (Responsible) | C (Consulted) | I (Informed) |
+| Device provisioning, pairing and installation (installer SOP) | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | R (Responsible) | C (Consulted) | C (Consulted) |
+
+**C. AI agents and automation** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| AI feature release: behind a feature flag, a person approves key actions at first | — | C (Consulted) | I (Informed) | **A (Accountable)** | R (Responsible) | R (Responsible) | C (Consulted) | C (Consulted) |
+
+**D. Launch and brand** (in addition to the common table)
+
+| Activity | SP (Sponsor) | PO (Product Owner) | DL (Delivery Lead) | TL (Tech Lead) | DEV (Developers) | QA (Quality Assurance Engineer) | SEC (Security Champion) ⁴ | CL (Client / Stakeholders) |
+|----------|----|----|----|----|-----|----|-----|----|
+| Launch day: domain and HTTPS, website live, social media accounts in the client's name, announcement | I (Informed) | **A (Accountable)** | R (Responsible) | C (Consulted) | R (Responsible) | R (Responsible) | C (Consulted) | C (Consulted) |
 
 ² **R** = the technical writer when the project has one, otherwise developers; owner and rules in [§7.1](../README.md#71-documentation-map-what-we-keep-who-owns-it-when-it-changes) and [§7.2 rule 9](../README.md#72-documentation-rules). ⁴ **SEC** = the Security Champion, a developer with an extra hat ([§3](../README.md#3-roles-default-for-a-48-person-team)); on small teams the Tech Lead may hold it.
 
@@ -465,6 +490,8 @@ A web service can be rolled back in minutes. A device in a field or an app on a 
 25. **must** on track B — Firmware reaches devices only by a **signed, staged OTA rollout** (§4.11) with an **abort rule set before it starts**, a device-side **fallback** to the last working image, and a fleet check after each stage. Owner: Tech Lead.
 26. **must** for mobile apps on client and internal projects — Store releases use **phased release** (App Store) or **staged rollout** (Google Play), and the back end supports at least the previous app version. Owner: Tech Lead.
 27. **must** on client projects, **should** on internal products — After every Sprint Review, the PO sends a **sprint delivery note** ([template](templates/sprint-delivery-note.md)) to the client and saves it in `docs/delivery-notes/`; user-guide pages for the delivered features are updated in the same sprint ([README §7.2](../README.md#72-documentation-rules) rule 9). Owner: Product Owner.
+28. **must** on track D — Launch day follows a written checklist: domain and DNS, HTTPS, website live and checked from outside, redirects from any old site, analytics and consent working, **social media and other accounts created in the client's name** with two-factor login and the client as owner, and the announcement sent. Owner: Product Owner.
+29. **must** on track B — Device provisioning and installation follow an **installer SOP** ([SOP template](../03-Development/templates/sop.md)): each device gets its own identity, is recorded in the device registry with its site and firmware version, and is shown online in the cloud before the installer leaves. Owner: Tech Lead.
 
 ### 6.5 Templates
 
