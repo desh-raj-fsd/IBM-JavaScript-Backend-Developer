@@ -684,7 +684,6 @@ sequenceDiagram
   - **CORS (Cross-Origin Resource Sharing):** a browser blocks a page from reading a response from **another origin** unless the **server** allows it with `Access-Control-Allow-Origin` headers. The fix is on the **server**, not in front-end code. Allow only the origins you trust, never `*` together with cookies.
   - **Sessions and tokens:** store a session ID in a cookie with **`HttpOnly`**, **`Secure`** and **`SameSite`** so JavaScript cannot read it. Avoid keeping long-lived tokens in `localStorage`, because an XSS attack can steal them.
   - **Never** let the browser talk to the database. The browser only talks to your API.
-- **Why this matters for the SDLC:** the API design and security rules are in the [Design guide](https://github.com/Unumcor-Technologies/SDLC/blob/main/02-Design/Design.md), and the front-end release steps (CDN (Content Delivery Network) and cache headers) are in the [Deployment guide](https://github.com/Unumcor-Technologies/SDLC/blob/main/05-Deployment/Deployment.md#410-go-live-web-baseline-dns-https-and-cdn).
 
 ---
 

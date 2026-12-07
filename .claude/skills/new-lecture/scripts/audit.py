@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repo audit for the IBM notes + LumenVenture SDLC guide.
+"""Repo audit for the IBM course notes.
 
 Checks, for every Markdown/SVG file under the given paths (default: whole repo):
   1. Relative links point to files that exist, and #anchors exist (GitHub slug rules).
@@ -16,12 +16,9 @@ Optional:
   --acronyms        course notes only: report acronyms that are never expanded in the note
                     (look for "ABC (Full Form)" or "Full Form (ABC)").
   --leak-file FILE  like --leak, one wrong phrase per line.
-  --rules           SDLC files: numbered rule lists ("N. **must|should|may**") must count 1,2,3... with no
-                    duplicate or skipped number inside one block (catches broken or renumbered rules).
 
 Exit code 1 if any problem is found. Run from the repo root:
   python .claude/skills/new-lecture/scripts/audit.py
-  python .claude/skills/new-lecture/scripts/audit.py SDLC
   python .claude/skills/new-lecture/scripts/audit.py course-1-*/module-1-*/notes/08-software-testing.md --leak "ensure error-free"
 """
 import argparse
@@ -89,7 +86,6 @@ def main() -> int:
     ap.add_argument("--note")
     ap.add_argument("--acronyms", action="store_true")
     ap.add_argument("--leak-file")
-    ap.add_argument("--rules", action="store_true")
     args = ap.parse_args()
 
     problems: list[str] = []
@@ -150,21 +146,6 @@ def main() -> int:
                 for n, line in enumerate(text.splitlines(), 1):
                     if phrase.lower() in line.lower() and "Lecture wording" not in line and not line.startswith("> ⚠️"):
                         problems.append(f"LEAK   {f}:{n}: '{phrase}' outside a quiz line (OK only in a 'Lecture' table column): {line[:100]}")
-
-    if args.rules:
-        for f in files:
-            if not f.endswith(".md"):
-                continue
-            prev = 0
-            for n, line in enumerate(open(f, encoding="utf-8").read().splitlines(), 1):
-                m = re.match(r"^(\d+)\. \*\*(must|should|may)", line)
-                if m:
-                    k = int(m.group(1))
-                    if k != prev + 1 and k != 1:
-                        problems.append(f"RULES  {f}:{n}: rule {k} follows rule {prev} (duplicate or skipped number)")
-                    prev = k
-                elif line.startswith(("#", "---")):
-                    prev = 0
 
     if args.acronyms:
         for f in files:

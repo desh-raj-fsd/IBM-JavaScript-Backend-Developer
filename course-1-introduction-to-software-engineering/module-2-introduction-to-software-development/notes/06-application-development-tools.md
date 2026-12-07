@@ -40,7 +40,7 @@
 
 - Getting a cloud app **from the idea stage to fully formed, written and deployed** is a **long process**. Many tools help.
 - A cloud application developer's workbench includes version control, libraries, and frameworks.
-- **Not in the lecture — industry practice:** the real workbench is bigger: an editor or IDE (Integrated Development Environment), a **package manager** (npm), a test runner, a linter, CI/CD (Continuous Integration and Continuous Delivery) pipelines, containers (Docker), and cloud tools. Version control is the base for most of them, because pipelines start from a Git push (see [Development](https://github.com/Unumcor-Technologies/SDLC/blob/main/03-Development/Development.md)).
+- **Not in the lecture — industry practice:** the real workbench is bigger: an editor or IDE (Integrated Development Environment), a **package manager** (npm), a test runner, a linter, CI/CD (Continuous Integration and Continuous Delivery) pipelines, containers (Docker), and cloud tools. Version control is the base for most of them, because pipelines start from a Git push.
 
 ```mermaid
 flowchart TD
@@ -106,7 +106,6 @@ flowchart TD
 - **Clear commit messages** (Conventional Commits) and **small commits** make history useful. Use **tags** for releases.
 - **`.gitignore`:** never commit secrets, `node_modules` or build output. A secret that was committed must be **rotated** (replaced), because history keeps it.
 - **Reverting safely:** `git revert` creates a new commit that undoes a change (safe for shared branches); history rewriting is for local work only.
-- The LumenVenture rules for branching, reviews and commits are in [Development §4.1–4.3](https://github.com/Unumcor-Technologies/SDLC/blob/main/03-Development/Development.md#41-branching-strategies).
 
 ---
 
@@ -146,7 +145,7 @@ flowchart TD
 | **Size and fit** | How large is it? Does it work with our runtime (Node.js LTS)? |
 | **Exit plan** | How hard is it to replace later? |
 
-- **Package manager and lockfile:** install with **npm**, commit `package-lock.json`, and install from the lockfile (`npm ci`) so every machine gets the same versions. Use **SemVer ranges** carefully (see [Development §4.8](https://github.com/Unumcor-Technologies/SDLC/blob/main/03-Development/Development.md#48-dependencies-and-supply-chain-security)).
+- **Package manager and lockfile:** install with **npm**, commit `package-lock.json`, and install from the lockfile (`npm ci`) so every machine gets the same versions. Use **SemVer ranges** carefully.
 - **Supply-chain risk:** malicious or hijacked packages are a real danger; check names, keep few dependencies, scan in CI, and update on purpose.
 
 ---
